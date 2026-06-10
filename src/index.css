@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Motion tokens (theme-independent) ─────────────────────────── */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --dur-fast: 0.35s;
+    --dur: 0.6s;
+    --dur-slow: 1s;
+
+    /* ── Signature gradients (surfaces — same on both themes) ──────── */
+    --grad-brand: linear-gradient(100deg, #00bfff, #00c2cb);
+    --grad-accent: linear-gradient(120deg, #e8431a, #ff7a4d);
+  }
+
+  /* ── DARK theme (default). `.theme-dark` is also applied locally to
+       sections that must stay dark even when the page is in light mode. ── */
+  :root,
+  .theme-dark {
+    color-scheme: dark;
+    --base: 8 6 28; /* page background  (#08061C) */
+    --raised: 19 13 61; /* raised surface   (#130D3D) */
+    --fg: 255 255 255; /* headings / strong text */
+    --fg-muted: 201 210 240; /* body text  (#C9D2F0) */
+    --fg-dim: 154 163 200; /* secondary  (#9AA3C8) */
+    --surface: 255 255 255; /* translucent card tint base */
+    --line: 255 255 255; /* translucent border base */
+    --glass-bg: rgba(255, 255, 255, 0.045);
+    --glass-strong-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-strong-border: rgba(255, 255, 255, 0.12);
+    --accent-fg: 127 221 255; /* kicker text (cyan-300) */
+    --label: 154 160 174; /* neutral grey (stat labels etc.) */
+    --grad-text: linear-gradient(100deg, #7fddff 0%, #33d0d7 60%, #00bfff 100%);
+  }
+
+  /* ── LIGHT theme ──────────────────────────────────────────────────── */
+  .theme-light {
+    color-scheme: light;
+    --base: 237 241 251; /* soft cool light (#EDF1FB) */
+    --raised: 255 255 255; /* white cards */
+    --fg: 14 10 46; /* deep-navy text (#0E0A2E) */
+    --fg-muted: 51 58 99; /* body text  (#333A63) */
+    --fg-dim: 68 76 118; /* secondary — darker for clear contrast (#444C76) */
+    --surface: 14 10 46; /* dark tint base over light cards */
+    --line: 14 10 46; /* dark translucent borders */
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-strong-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(14, 10, 46, 0.1);
+    --glass-strong-border: rgba(14, 10, 46, 0.14);
+    --accent-fg: 13 122 153; /* darker cyan, readable on light */
+    --label: 94 102 117; /* neutral grey, readable on light (#5E6675) */
+    --grad-text: linear-gradient(100deg, #0e8cb8 0%, #0e9aa0 55%, #0077b6 100%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+    /* Reserve scrollbar gutter so locking scroll never shifts the layout. */
+    scrollbar-gutter: stable;
+    background-color: rgb(var(--base));
+  }
+
+  body {
+    @apply bg-base font-body text-mist antialiased;
+    font-feature-settings: "ss01", "cv01";
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    transition: background-color 0.4s var(--ease-out-expo);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-fg;
+    text-wrap: balance;
+  }
+
+  /* High-contrast cyan focus ring — reads strongly on the dark base. */
+  :focus-visible {
+    outline: 3px solid #38cdff;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  ::selection {
+    background: rgba(0, 191, 255, 0.3);
+    color: #ffffff;
+  }
+
+  /* Lenis smooth-scroll hooks (no-ops without the provider). */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* Respect reduced motion: neutralize CSS animation/transition + smooth scroll. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Brand gradient text for the highlighted word in headings. */
+  .text-gradient {
+    background-image: var(--grad-text);
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Eyebrow / kicker chip. */
+  .kicker {
+    @apply inline-flex items-center gap-2 rounded-full border border-cyan/25 bg-cyan/[0.07]
+      px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em];
+    color: rgb(var(--accent-fg));
+  }
+
+  /* Glassmorphism surface — only where it clarifies hierarchy. */
+  .glass {
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    @apply backdrop-blur-xl;
+  }
+  .glass-strong {
+    border: 1px solid var(--glass-strong-border);
+    background: var(--glass-strong-bg);
+    @apply backdrop-blur-2xl;
+  }
+
+  /* Thin luminous top border used on dimensional cards. */
+  .lumi-border {
+    position: relative;
+  }
+  .lumi-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      rgba(0, 191, 255, 0.5),
+      rgba(255, 255, 255, 0.05) 35%,
+      rgba(0, 194, 203, 0.18)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .lumi-border:hover::before {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  /* Fine film grain overlay for atmosphere (very subtle). */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Mask wrapper for kinetic per-word reveals. Extra bottom room (with a
+     compensating negative margin) keeps Cyrillic descenders from clipping. */
+  .reveal-clip {
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: top;
+    padding: 0.06em 0.04em 0.2em;
+    margin-bottom: -0.2em;
+  }
+
+  /* Animated sheen sweep for the primary CTA. */
+  .cta-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-sheen::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 40%;
+    transform: translateX(-150%);
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .cta-sheen:hover::after {
+    transform: translateX(260%);
+  }
+
+  .scroll-brand {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  }
+  .scroll-brand::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scroll-brand::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-sheen::after {
+      display: none;
+    }
+  }
+}

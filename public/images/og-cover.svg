@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A1464" />
+      <stop offset="0.55" stop-color="#10204f" />
+      <stop offset="1" stop-color="#0F0B33" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00BFFF" />
+      <stop offset="1" stop-color="#00C2CB" />
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A1464" />
+      <stop offset="1" stop-color="#00BFFF" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- soft glow -->
+  <circle cx="1000" cy="120" r="320" fill="#00BFFF" opacity="0.16" />
+  <circle cx="150" cy="560" r="260" fill="#00C2CB" opacity="0.12" />
+
+  <!-- badge -->
+  <rect x="90" y="86" width="120" height="120" rx="30" fill="url(#badge)" />
+  <text x="150" y="166" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="48" font-weight="800" fill="#FFFFFF" letter-spacing="-2">ICS</text>
+
+  <text x="232" y="135" font-family="Onest, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">Индра Кибер Сургууль</text>
+  <text x="232" y="178" font-family="Onest, sans-serif" font-size="22" font-weight="500" fill="#00BFFF" letter-spacing="3">CYBER · STEAM</text>
+
+  <!-- headline -->
+  <text x="90" y="350" font-family="Unbounded, sans-serif" font-size="92" font-weight="800" fill="#FFFFFF">VR хичээл</text>
+  <text x="90" y="350" dx="430" font-family="Unbounded, sans-serif" font-size="92" font-weight="800" fill="url(#accent)">.</text>
+  <text x="90" y="430" font-family="Onest, sans-serif" font-size="34" font-weight="500" fill="#C9D4FF">Виртуал бодит орчинд суралцах боловсрол</text>
+
+  <!-- tagline -->
+  <rect x="90" y="486" width="1020" height="2" fill="#2A2670" />
+  <text x="90" y="556" font-family="Onest, sans-serif" font-size="30" font-weight="600" fill="#FFFFFF">Мөрөөдөлдөө жигүүр хийж, Ирээдүй өөд хамтдаа</text>
+  <text x="1110" y="556" text-anchor="end" font-family="Onest, sans-serif" font-size="22" font-weight="600" fill="#00BFFF" letter-spacing="2">SINCE 2018</text>
+</svg>
